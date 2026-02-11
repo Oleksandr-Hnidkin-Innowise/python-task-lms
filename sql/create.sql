@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS rooms (
+    id INT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS students (
+    id INT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    birthday TIMESTAMP NOT NULL,
+    sex CHAR(1) NOT NULL,
+    room_id INT,
+    FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE
+);
